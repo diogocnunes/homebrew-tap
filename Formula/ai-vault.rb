@@ -1,20 +1,15 @@
 class AiVault < Formula
-  desc "Keep AI adapter files outside Git and link them into projects"
+  desc "Keep private assistant instructions out of Git, linked in every worktree"
   homepage "https://github.com/diogocnunes/ai-shadow-vault"
-  url "https://github.com/diogocnunes/ai-shadow-vault/archive/refs/tags/v6.1.6.tar.gz"
-sha256 "082fbebb7e1404da72658ec4b5fcf898f5bc53a33f648d42b5462550d26f34af"
+  url "https://github.com/diogocnunes/ai-shadow-vault/archive/refs/tags/v7.0.0.tar.gz"
+  sha256 "c4e18427fa3c0f5309f3f30a1b107eb2a0dee2b053bc785a461903b0922eb96a"
   license "MIT"
 
   def install
-    libexec.install Dir["*"]
-    (bin/"ai-vault").write_env_script libexec/"bin/ai-vault", {}
-    (bin/"ai-vault-init").write_env_script libexec/"bin/ai-vault-init", {}
-    (bin/"ai-vault-update").write_env_script libexec/"bin/ai-vault-update", {}
-    (bin/"vault-init").write_env_script libexec/"bin/vault-init", {}
-    (bin/"vault-update").write_env_script libexec/"bin/vault-update", {}
+    bin.install "bin/ai-vault"
   end
 
   test do
-    assert_match "Commands:", shell_output("#{bin}/ai-vault help")
+    assert_equal "ai-vault #{version}", shell_output("#{bin}/ai-vault version").strip
   end
 end
